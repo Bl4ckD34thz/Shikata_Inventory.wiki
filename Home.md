@@ -11,6 +11,7 @@ It is **agentless** (everything goes over SSH, and no files are left on the serv
 | If you want to… | Read |
 |---|---|
 | Install Shikata | [[Installation]] |
+| Install it on a real server, step by step (disk, mounts, service user, systemd) | [[Production Install (Step by Step)]] |
 | Connect your first vCenter and build the inventory | [[First Steps]] |
 | Understand what Shikata does on your servers | [[How Shikata Touches Your Servers]] |
 | Watch for VM changes and know who made them | [[Change Monitoring and Integrity]] |

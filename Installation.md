@@ -76,7 +76,7 @@ SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:prime256v1
 ProxyPass / http://127.0.0.1:8090/ timeout=600
 ```
 
-Run Shikata under a **dedicated, unprivileged user**. See [[Security Model]].
+Run Shikata under a **dedicated, unprivileged user**. For a complete server install (own disk, LVM, mount options, `nologin` service user, SELinux, systemd), follow [[Production Install (Step by Step)]]. See also [[Security Model]].
 
 ## Keeping libraries up to date
 

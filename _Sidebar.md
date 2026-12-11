@@ -2,6 +2,7 @@
 
 **Getting started**
 - [[Installation]]
+- [[Production Install (Step by Step)]]
 - [[First Steps]]
 - [[How Shikata Touches Your Servers]]
 
