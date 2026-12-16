@@ -4,7 +4,7 @@ The UI walks you through 6 steps; the "Step N of 6" bar on each screen shows the
 
 1. **Create an account** (*Administration → Accounts*). An account is a customer or project, with its own servers, credentials and logo.
 2. **Add a bastion** if your servers are behind a jump host.
-3. **Add credentials** (SSH user plus password, key, or key with passphrase).
+3. **Add credentials** (SSH user plus password, key, or key with passphrase). Windows uses its own credentials: see [[Windows Servers]].
 4. **Add a vCenter** and click **Test**, then **Sweep**. Within a minute the VMs show up in *VMs in VMware*.
 5. In **No access**, select a few VMs and click **Collect**. If that works, run the full collection.
 6. Look at the **Dashboard**.

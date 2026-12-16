@@ -11,6 +11,10 @@
 - failed systemd units and pending reboots;
 - the gateway (ping, or ARP if ICMP is filtered), name resolution, and zombie or D-state processes.
 
+## Windows
+
+The general check also runs on Windows with the same thresholds: CPU, memory, page file, disks, time sync, stopped automatic services, pending reboot, disk errors and unexpected shutdowns in the last 24 h, network adapters, gateway and name resolution. Failover Cluster is not checked yet.
+
 ## Cluster checks
 
 - **Pacemaker / Corosync:**

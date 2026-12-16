@@ -23,6 +23,8 @@ Anything it does not recognise is listed as *unclassified*, so nothing slips thr
 
 For the complete list of packages and programs, and an allowed / disallowed policy, see [[Installed Software]].
 
+Both discovery and dependencies also run on Windows, with PowerShell. See [[Windows Servers]].
+
 ## Application dependencies
 
 *Discovery → Application dependencies* answers **who talks to whom, on which port, and with which service**. Some examples:
@@ -40,7 +42,7 @@ Use it before reboots, patch windows, decommissions and migrations.
   - a flow table you can export to CSV;
   - **impact analysis** per server: who depends on it, and what it depends on.
 
-**Limits:** behind a load balancer or NAT you see the balancer's IP. Only traffic through the scanned Linux servers is visible, and UDP is not recorded.
+**Limits:** behind a load balancer or NAT you see the balancer's IP. Only traffic through the scanned servers is visible, and UDP is not recorded.
 
 ## Relationship map
 

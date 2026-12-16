@@ -5,11 +5,12 @@
 *Security → Standards* lists what Shikata can measure against:
 
 - **CIS Level 1 and Level 2** are built in and measured with **OpenSCAP**.
+- **CIS Windows Server Level 1** is a selection of 121 recommendations for member servers (2012 to 2025), measured with read-only PowerShell and an administrator credential. The IDs (`W1.01`…) are Shikata's, not the official CIS numbering. Settings that are not configured are judged by the Windows default. It only measures: fix Windows with Group Policy.
 - **Imported standards** (your corporate baseline) are uploaded as a `.zip` with their playbook, catalog and thresholds, or imported from Excel. Each one is independent: its exclusions, thresholds and results do not mix with any other standard's. Proprietary standards are **not** part of this repository ("bring your own").
 
 ## OpenSCAP on the servers
 
-Every server you measure or fix with CIS needs `openscap-scanner` and `scap-security-guide`. **Shikata does not install them**; it only tells you who has them.
+Every Linux server you measure or fix with CIS needs `openscap-scanner` and `scap-security-guide`. **Shikata does not install them**; it only tells you who has them.
 
 - **Validate requirements only**: checks `oscap`, the SSG datastream and CIS profile for that RHEL version, free space in `/dev/shm`, and sudo. Nothing is changed.
 - **Validate and measure**: runs `oscap xccdf eval` at low priority, brings back the result and the HTML report, then cleans up.
@@ -23,7 +24,7 @@ Every server you measure or fix with CIS needs `openscap-scanner` and `scap-secu
 
 ## Apply CIS
 
-*Security → Apply CIS* fixes servers with OpenSCAP. You choose which rules to apply.
+*Security → Apply CIS* fixes **Linux** servers with OpenSCAP. You choose which rules to apply.
 
 **Profiles.** The built-in profiles are CIS L1 and L2 **without high-risk rules**. You can create your own from either one: each rule has a toggle, its description and the bash it would run. Saving builds the OpenSCAP tailoring.
 
@@ -37,7 +38,7 @@ Turn them on only if you know what runs on the server.
 
 **Flow:**
 1. **Simulate**: shows per server what would be fixed, what already passes, and what has no automatic fix.
-2. **Canary**: apply to one server. Requires the admin role and typing the confirmation word shown in the dialog (`APLICAR` in this beta, also in the English UI).
+2. **Canary**: apply to one server. Requires the admin role and typing the confirmation word shown in the dialog (`APPLY` or `APLICAR`).
 3. **Batches**: apply to N servers at a time. A failure does not stop the rest of the batch.
 
 **On each server, Apply:**

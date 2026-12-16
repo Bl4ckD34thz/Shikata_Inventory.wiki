@@ -7,6 +7,7 @@
 - [[How Shikata Touches Your Servers]]
 
 **Inventory**
+- [[Windows Servers]]
 - [[Change Monitoring and Integrity]]
 - [[Discovery and Dependencies]]
 - [[Installed Software]]
@@ -15,11 +16,13 @@
 **Security**
 - [[Compliance (CIS and OpenSCAP)]]
 - [[Vulnerabilities]]
+- [[Operating System Obsolescence]]
 - [[Accounts and Sudo]]
 - [[Post-Quantum Readiness]]
 
 **Operations**
 - [[Patching]]
+- [[Report Center]]
 - [[Schedules and Environments]]
 - [[Security Model]]
 - [[Troubleshooting]]

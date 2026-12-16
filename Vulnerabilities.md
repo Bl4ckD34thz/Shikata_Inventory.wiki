@@ -1,6 +1,6 @@
 # Vulnerabilities (CVE)
 
-*Security → Vulnerabilities* lists the security advisories (RHSA) and CVEs pending on each server, with the installed package and the version that fixes it.
+*Security → Vulnerabilities* lists the security advisories (RHSA on Red Hat, KB on Windows) and CVEs pending on each server, with the installed package and the version that fixes it.
 
 ## How it works
 
@@ -9,6 +9,14 @@
 - Module streams (`nodejs:18`, `php:8.1`…) and sibling packages from the same source RPM are handled.
 - If a newer kernel is installed but not running, the server is marked **needs reboot** and those advisories are shown as *reboot only*.
 - Validated against `dnf updateinfo --security` on a test server: 257 of 257 advisories matched.
+
+## Windows Server
+
+- Reads the product, the build and the installed updates with read-only PowerShell.
+- Compares them with Microsoft's monthly bulletins (**MSRC**, last 24 months). Updates are cumulative, so every KB with a higher build than the server's is pending. Each CVE is counted once, in the newest KB.
+- If the KB is installed but the build is still old, the server is marked as needing a reboot.
+- Windows Server 2008 R2 and older show *no source*. See [[Operating System Obsolescence]].
+- Products installed separately (SQL Server, Exchange, browsers…) are not covered yet.
 
 ## Views
 
@@ -19,6 +27,7 @@
 
 - Feeds are downloaded with `curl` and respect `https_proxy`. If a download fails, the scan continues with the local copy.
 - **Offline**: download `rhel-N.oval.xml.bz2` on another machine and upload it in *Vulnerabilities → Sources*.
+- **Offline, Windows**: upload each month's MSRC `.json` bulletin, or a `.zip` with several, in the same place.
 - **RHEL 7** uses the ELS feed (`rhel-7-els.oval.xml.bz2`), because the regular one was frozen when maintenance ended (July 2024). Applying those newer fixes may require an ELS subscription.
 - **Re-evaluate** compares the stored package lists against new feeds without logging in again.
 

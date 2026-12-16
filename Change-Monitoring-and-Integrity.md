@@ -17,6 +17,21 @@ The bell icon shows the last 7 days of important changes, failed runs and, for a
 
 In *Changes*, the pencil in the *Change / note* column saves the change number (or ticket) and a note for that activity. Operators and administrators can edit it, and everyone can see it. You can search by either one, and both are in the CSV. The sealed change record itself is not modified, and every edit goes to the audit log with the previous text.
 
+## Out of operation
+
+Every sweep compares the inventory with what really exists. Machines that are no longer in operation stop being scanned and stop counting in the dashboard, modules and fleet reports. **Nothing is deleted**: they are in *Servers → Out of operation*, with the reason and the date.
+
+| State | Meaning |
+|---|---|
+| **Powered off** | off or suspended |
+| **To be decommissioned** | off and renamed as retired (for example with `_TBD`), off for more than 15 days, or no longer exists |
+| **Decommissioned** | confirmed by a person with a change number; the only state that does not return on its own |
+
+- A machine that is powered on again returns to operation, and Shikata reminds you to measure it.
+- A powered-off **production** server is never hidden: it shows in red.
+- **Safety lock:** if a sweep fails or is incomplete, no state changes. If it would remove more than 20 servers and more than 10 % of that connection at once, an administrator must review it first.
+- Physical servers are not affected, and a state set by hand is respected.
+
 ## Cloned or restored VMs
 
 A cloned or restored VM can keep the BIOS UUID of the original. Each one now gets its own inventory record, and the server page warns that the UUID is shared.

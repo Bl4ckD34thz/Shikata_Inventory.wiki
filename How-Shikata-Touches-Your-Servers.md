@@ -20,6 +20,7 @@ Every scan, measurement and review only **reads**. Two features change servers: 
 - Scripts travel **inside the SSH command or on stdin**. Nothing is copied to the server.
 - Temporary files go to `/dev/shm` and are removed at the end.
 - *Patches* is the exception while it works: the install runs on the server as a systemd unit with its state in `/run/shikata_parches`, so it survives a dropped connection. That folder is removed at the end.
+- On Windows, scripts are read-only PowerShell over OpenSSH or WinRM. See [[Windows Servers]].
 - Shikata uses the Python the server already has (2.7, 3.6 or newer).
 - Heavy work (for example `oscap`) runs with low CPU and I/O priority.
 
@@ -51,5 +52,8 @@ Some EDR products flag scripts sent to an interpreter over SSH as root. **Talk t
 | CIS / OpenSCAP | yes | **real root** |
 | Patches | yes | **real root** |
 | Post-quantum readiness | **no** | no |
+| Obsolescence, reports | **no** | no |
+
+The sudo column is for Linux. Windows has no sudo; account and CIS checks there need an administrator credential.
 
 "Real root" means sudo that allows a shell. A user with "ALL except shells" does not work, because Ansible escalates with `/bin/sh`.

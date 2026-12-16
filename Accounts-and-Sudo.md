@@ -20,6 +20,10 @@
 
   Saving the expected roles reclassifies the latest scans without logging in again.
 
+## Windows
+
+On Windows, privilege means belonging to privileged local groups, which are recognised by SID in any language. *Administrators* counts as full access; *Backup*, *Server*, *Account* and *Print Operators* and *Hyper-V Administrators* can escalate. Domain groups inside them are listed too. It also shows password age, UAC, RDP and NLA, LAPS, WDigest and the password policy. sudo-auditor is Linux only.
+
 ## sudo-auditor
 
 [`herramientas/sudo-auditor/`](https://github.com/Bl4ckD34thz/Shikata_Inventory/tree/main/herramientas/sudo-auditor) is a standalone, read-only sudoers auditor written from scratch (GPL-3.0). It is a single Python file, works with Python 2.7 and 3, and uses only the standard library.
