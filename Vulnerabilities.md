@@ -28,4 +28,4 @@
 - Ubuntu/Debian/SUSE: packages are collected, but there is no feed for them yet.
 - Servers on EUS/E4S (fixed minor release) may show advisories already fixed in their channel with a different version.
 
-To fix: `dnf update --security` or `dnf update --advisory=RHSA-…`, after reviewing with `--assumeno`.
+To fix: use [[Patching]], or run `dnf update --security` or `dnf update --advisory=RHSA-…`, after reviewing with `--assumeno`.

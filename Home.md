@@ -2,7 +2,7 @@
 
 > ⚠️ **Beta.** Shikata works and is used daily, but expect rough edges and breaking changes. Try it in a lab before pointing it at production.
 
-**Shikata** is a self-hosted, multi-account web console for Linux infrastructure teams. It builds a live server inventory from **VMware vCenter**, **Google Cloud** and **SSH**, and on top of that inventory runs **read-only** security and health checks: CIS compliance (OpenSCAP), vulnerabilities (Red Hat OVAL), privileged accounts and sudo, SSH post-quantum readiness, health checks, and software and dependency discovery.
+**Shikata** is a self-hosted, multi-account web console for Linux infrastructure teams. It builds a live server inventory from **VMware vCenter**, **Google Cloud** and **SSH**, and on top of that inventory runs **read-only** security and health checks: CIS compliance (OpenSCAP), vulnerabilities (Red Hat OVAL), privileged accounts and sudo, SSH post-quantum readiness, health checks, and software and dependency discovery. Two features can change servers, and only when an administrator asks: **Apply CIS** and **Patches**.
 
 It is **agentless** (everything goes over SSH, and no files are left on the servers) and works **fully offline** (all web libraries are bundled).
 
@@ -20,7 +20,9 @@ It is **agentless** (everything goes over SSH, and no files are left on the serv
 | Audit root access and sudo | [[Accounts and Sudo]] |
 | Check SSH post-quantum readiness | [[Post-Quantum Readiness]] |
 | See what runs where and who talks to whom | [[Discovery and Dependencies]] |
+| List installed software and check it against a policy | [[Installed Software]] |
 | Check server and cluster health | [[Health Checks]] |
+| Patch servers and get signed PDF reports | [[Patching]] |
 | Automate runs and protect production | [[Schedules and Environments]] |
 | Secure the Shikata host itself | [[Security Model]] |
 | Fix an error | [[Troubleshooting]] |

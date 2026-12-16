@@ -9,6 +9,7 @@
 **Inventory**
 - [[Change Monitoring and Integrity]]
 - [[Discovery and Dependencies]]
+- [[Installed Software]]
 - [[Health Checks]]
 
 **Security**
@@ -18,6 +19,7 @@
 - [[Post-Quantum Readiness]]
 
 **Operations**
+- [[Patching]]
 - [[Schedules and Environments]]
 - [[Security Model]]
 - [[Troubleshooting]]

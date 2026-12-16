@@ -21,6 +21,8 @@ Anything it does not recognise is listed as *unclassified*, so nothing slips thr
 - Each run is compared with the previous one: what appeared and what disappeared.
 - Reports in Excel or PDF: the software inventory (without agents), the full discovery, or agents only.
 
+For the complete list of packages and programs, and an allowed / disallowed policy, see [[Installed Software]].
+
 ## Application dependencies
 
 *Discovery → Application dependencies* answers **who talks to whom, on which port, and with which service**. Some examples:

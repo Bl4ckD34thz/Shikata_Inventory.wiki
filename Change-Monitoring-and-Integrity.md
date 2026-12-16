@@ -13,6 +13,14 @@ Shikata compares every VMware / GCP sweep with the previous one and reads the **
 
 The bell icon shows the last 7 days of important changes, failed runs and, for admins, integrity problems.
 
+## Change number and note
+
+In *Changes*, the pencil in the *Change / note* column saves the change number (or ticket) and a note for that activity. Operators and administrators can edit it, and everyone can see it. You can search by either one, and both are in the CSV. The sealed change record itself is not modified, and every edit goes to the audit log with the previous text.
+
+## Cloned or restored VMs
+
+A cloned or restored VM can keep the BIOS UUID of the original. Each one now gets its own inventory record, and the server page warns that the UUID is shared.
+
 ## Integrity chain
 
 The audit log, VMware changes, GCP changes and vCenter events carry a **chained seal**:

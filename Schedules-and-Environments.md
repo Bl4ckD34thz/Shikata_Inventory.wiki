@@ -6,7 +6,7 @@
 - full inventory (VMware, GCP and OS);
 - change sweep;
 - health check;
-- software discovery and dependencies;
+- software discovery, installed software and dependencies;
 - compliance measurement;
 - accounts and sudo;
 - CVE scan;
