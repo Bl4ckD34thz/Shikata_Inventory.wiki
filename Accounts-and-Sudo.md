@@ -20,6 +20,16 @@
 
   Saving the expected roles reclassifies the latest scans without logging in again.
 
+## Authorized accounts
+
+Some accounts are allowed to have root. An admin selects them in **Privileged accounts** and clicks **Authorize**, or adds them by name in the **Authorized** tab.
+
+- Each permission has a reason, an optional ticket and an expiry (one year by default; empty means no expiry). It covers specific servers or all of them, and either full root or only limited commands.
+- Authorized accounts leave the general list, the counters, the dashboard and the findings. They have their own tab and their own section in the reports.
+- When a permission expires or is removed, the account returns to the general list on its own. Every change is kept in the audit log.
+- Still reported even if authorized: an account with no password, another account with UID 0, the Windows Guest account, and an account authorized only for limited commands that already reaches full root.
+- They still appear in **Expiring**, and a permission never changes anything on the servers.
+
 ## Windows
 
 On Windows, privilege means belonging to privileged local groups, which are recognised by SID in any language. *Administrators* counts as full access; *Backup*, *Server*, *Account* and *Print Operators* and *Hyper-V Administrators* can escalate. Domain groups inside them are listed too. It also shows password age, UAC, RDP and NLA, LAPS, WDigest and the password policy. sudo-auditor is Linux only.
